@@ -13,6 +13,7 @@ export default function Home(){
  const total=useMemo(()=>gram*(Number(weight)||0),[gram,weight]);
  return <main>
   <header className="top"><div className="container"><div className="brand">Saudi Gold Rate <span style={{color:"#e6a83c"}}>●</span></div><div>Gold prices in Saudi Arabia | أسعار الذهب في السعودية</div></div></header>
+  <section className="market-strip"><div className="container market-row"><span className="live-label">LIVE MARKET</span><span>Gold ounce (USD): <b>{quote?.ok&&quote.usdPerOunce?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(quote.usdPerOunce):"—"}</b></span><span>24K (SAR/g): <b>{quote?.ok?money(quote.pricePerGram24||0):"—"}</b></span><span>21K (SAR/g): <b>{quote?.ok?money((quote.pricePerGram24||0)*21/24):"—"}</b></span><span>18K (SAR/g): <b>{quote?.ok?money((quote.pricePerGram24||0)*18/24):"—"}</b></span></div></section>
   <section className="hero"><div className="container"><span className="tag">SAUDI ARABIA · SAR / GRAM</span><h1>Saudi Gold Prices Today</h1><p>Indicative gold prices calculated from the international gold spot market and the Saudi riyal exchange rate. Compare common gold purities and estimate the value of your gold.</p><p className="ar" lang="ar">أسعار الذهب التقديرية في السعودية بالريال السعودي لكل جرام.</p></div></section>
   <section className="section"><div className="container"><h2>Gold price by purity</h2>
    {!quote&&<p className="loading">Loading latest available market price…</p>}
