@@ -140,3 +140,32 @@ input, select, button {
 .faq-list details p{max-width:800px;margin:0;padding:0 35px 22px 4px;color:#5d6470;font:14px/1.8 Arial,sans-serif}
 .faq-list summary:focus-visible{outline:2px solid #92752e;outline-offset:4px}
 @media(max-width:600px){.faq-section{padding:60px 0}.faq-list summary{font-size:14px;padding:18px 36px 18px 3px}.faq-list details p{font-size:13px}}
+
+
+/* Customer-selectable Arabic and English layout */
+.header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.language-toggle{min-height:42px;padding:0 14px;border:1px solid #77612f;background:#111b2d;color:#f0d68a;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.language-toggle:hover,.language-toggle:focus-visible{background:#1b2940;outline:2px solid #c9a94b;outline-offset:2px}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .header-inner,[dir="rtl"] .ticker-inner,[dir="rtl"] .hero-actions,[dir="rtl"] .featured-top,[dir="rtl"] .featured-foot{direction:rtl}
+[dir="rtl"] .eyebrow{flex-direction:row}
+[dir="rtl"] .feed-note{direction:rtl}
+[dir="rtl"] .featured-quote:before{left:auto;right:-1px}
+[dir="rtl"] .featured-foot,[dir="rtl"] .featured-top{flex-direction:row}
+[dir="rtl"] .rates-head span:last-child,[dir="rtl"] .rate-value{text-align:left}
+[dir="rtl"] .karat-name{flex-direction:row}
+[dir="rtl"] .method-copy .method-small{border-right:2px solid var(--gold);border-left:0;padding-right:14px}
+[dir="rtl"] .saving-guide-note{border-left:0;border-right:3px solid var(--gold)}
+[dir="rtl"] .arabic-section{text-align:right}
+[dir="rtl"] .arabic-section p:last-child{margin-right:auto;margin-left:0}
+[dir="rtl"] .faq-list summary{padding:21px 4px 21px 42px}
+[dir="rtl"] .faq-list summary:after{right:auto;left:8px}
+[dir="rtl"] .faq-list details p{padding:0 4px 22px 35px}
+[dir="rtl"] .budget-controls{direction:rtl}
+[dir="rtl"] .option-line{text-align:right}
+[dir="rtl"] .option-total{text-align:right}
+[dir="rtl"] .ticker-updated{direction:rtl}
+[dir="rtl"] .footer-inner{direction:rtl}
+[dir="rtl"] .overline,[dir="rtl"] .eyebrow{letter-spacing:.5px}
+@media(max-width:850px){.header-actions{margin-left:auto}}
+@media(max-width:600px){.header-actions{gap:7px}.language-toggle{min-height:36px;padding:0 10px;font-size:11px}.header-actions .header-link{font-size:9px;padding:9px 8px}}
