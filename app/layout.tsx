@@ -1,26 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://saudi-gold-rate-jicb.onrender.com";
+// Set NEXT_PUBLIC_SITE_URL to the verified production domain when DNS is connected.
+// Until then, canonical URLs intentionally use the current Render production URL.
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://saudi-gold-rate-jicb.onrender.com").replace(/\/$/, "");
 const siteName = "Saudi Gold Rate";
+const pageTitle = "Gold Price in Saudi Arabia Today | SAR per Gram";
+const pageDescription =
+  "Check indicative gold prices in Saudi Arabia per gram in SAR. Compare 24K, 22K, 21K, 18K and 14K, view gold and silver spot references, and calculate gold by budget.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Saudi Gold Rate Today in SAR | 24K, 22K, 21K & 18K",
+    default: pageTitle,
     template: "%s | Saudi Gold Rate",
   },
-  description:
-    "Check indicative Saudi gold rates today in SAR per gram for 24K, 22K, 21K, 18K and 14K. View gold and silver spot prices, compare purities and calculate how much gold your budget can buy.",
+  description: pageDescription,
   applicationName: siteName,
+  category: "finance",
   keywords: [
-    "Saudi gold rate today",
     "gold price Saudi Arabia",
-    "gold price per gram SAR",
+    "gold price today Saudi Arabia",
+    "Saudi gold rate today",
+    "gold price per gram Saudi Riyal",
     "24K gold price Saudi Arabia",
+    "22K gold price Saudi Arabia",
     "21K gold price Saudi Arabia",
     "18K gold price Saudi Arabia",
-    "gold price calculator Saudi Arabia",
+    "14K gold price Saudi Arabia",
+    "gold calculator SAR",
     "silver price Saudi Arabia",
     "أسعار الذهب في السعودية",
     "سعر الذهب اليوم في السعودية",
@@ -30,19 +38,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "/",
+    url: siteUrl,
     siteName,
-    title: "Saudi Gold Rate Today in SAR | Live Gold Price Calculator",
-    description:
-      "Compare indicative 24K, 22K, 21K and 18K gold prices in Saudi Riyals. Check precious-metal spot references and calculate gold using your budget.",
-    locale: "en_US",
-    alternateLocale: ["ar_SA"],
+    title: pageTitle,
+    description: pageDescription,
+    locale: "en_SA",
   },
   twitter: {
     card: "summary",
-    title: "Saudi Gold Rate Today in SAR",
-    description:
-      "Indicative Saudi gold prices per gram, precious-metal spot references and a gold budget calculator.",
+    title: pageTitle,
+    description: pageDescription,
   },
   robots: {
     index: true,
@@ -72,23 +77,35 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         "@id": siteUrl + "/#website",
         url: siteUrl + "/",
         name: siteName,
-        description: "Indicative gold and silver spot-price references and a gold budget calculator for Saudi Arabia.",
-        inLanguage: ["en", "ar"],
+        description: pageDescription,
+        inLanguage: "en-SA",
       },
       {
         "@type": "WebPage",
         "@id": siteUrl + "/#webpage",
         url: siteUrl + "/",
-        name: "Saudi Gold Rate Today in SAR",
-        description: "Indicative Saudi gold prices per gram, precious-metal references and gold budget calculator.",
+        name: pageTitle,
+        description: pageDescription,
         isPartOf: { "@id": siteUrl + "/#website" },
-        inLanguage: "en",
+        inLanguage: "en-SA",
+      },
+      {
+        "@type": "WebApplication",
+        "@id": siteUrl + "/#gold-calculator",
+        name: "Saudi Gold Price Calculator",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        description:
+          "A free browser-based calculator for estimating Saudi Riyal gold values by karat and budget using an indicative international spot-price reference.",
+        url: siteUrl + "/#calculator",
+        isAccessibleForFree: true,
       },
     ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en-SA">
       <body>
         <script
           type="application/ld+json"
