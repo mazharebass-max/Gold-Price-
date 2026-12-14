@@ -15,7 +15,7 @@ export default function Home(){
  const applyQuote=useCallback((next:Quote)=>{
   const previous=previousQuote.current;
   if(previous?.ok && next.ok){
-   const direction=(current?:number,old?:number):Trend=>current===undefined||old===undefined?"flat":current>old?"up":current<old?"down":"flat";
+   const direction=(current?:number|null,old?:number|null):Trend=>current===undefined||old===undefined?"flat":current>old?"up":current<old?"down":"flat";
    setTrend({gold:direction(next.goldUsdPerOunce,previous.goldUsdPerOunce),silver:direction(next.silverUsdPerOunce,previous.silverUsdPerOunce)});
   }
   previousQuote.current=next;
