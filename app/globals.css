@@ -113,3 +113,13 @@ input, select, button {
     min-height: 48px;
   }
 }
+
+
+/* Original, compact GoldLiveRates brand mark */
+.brand-logo{display:inline-flex;align-items:center;gap:9px;color:#f7f4eb;white-space:nowrap;text-decoration:none;min-width:0}
+.brand-mark{width:36px;height:36px;flex:0 0 36px;color:var(--gold-light)}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.65px;color:#f8f7f2}
+.brand-name span{color:var(--gold-light)}
+.brand-logo small{align-self:flex-start;margin:3px 0 0 -6px;font-size:8px;letter-spacing:1px;color:#aab5c8;font-weight:700}
+.brand-logo:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
+@media(max-width:600px){.brand-mark{width:31px;height:31px;flex-basis:31px}.brand-name{font-size:16px}.brand-logo{gap:7px}}
