@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function AboutPage() {
   const [language,setLanguage]=useState<"en"|"ar">("en");
   const isArabic=language==="ar";
+  useEffect(()=>{const saved=localStorage.getItem("sgr-language");if(saved==="ar"||saved==="en")setLanguage(saved)},[]);
+  useEffect(()=>{localStorage.setItem("sgr-language",language)},[language]);
   const tr=(english:string,arabic:string)=>isArabic?arabic:english;
   return (
     <main className="site-shell" dir={isArabic?"rtl":"ltr"} lang={language}>
