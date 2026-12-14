@@ -10,31 +10,35 @@ export default function Home(){
  const [weight,setWeight]=useState("10");
  const [karat,setKarat]=useState("21");
  const [refreshing,setRefreshing]=useState(false);
+ const [lastChecked,setLastChecked]=useState<string|null>(null);
  const previousQuote=useRef<Quote|null>(null);
  const [trend,setTrend]=useState<{gold:Trend;silver:Trend}>({gold:"flat",silver:"flat"});
  const applyQuote=useCallback((next:Quote)=>{
   const previous=previousQuote.current;
   if(previous?.ok && next.ok){
    const direction=(current?:number|null,old?:number|null):Trend=>current==null||old==null?"flat":current>old?"up":current<old?"down":"flat";
-   setTrend({gold:direction(next.goldUsdPerOunce,previous.goldUsdPerOunce),silver:direction(next.silverUsdPerOunce,previous.silverUsdPerOunce)});
+   setTrend(oldTrend=>({gold:direction(next.goldUsdPerOunce,previous.goldUsdPerOunce)==="flat"?oldTrend.gold:direction(next.goldUsdPerOunce,previous.goldUsdPerOunce),silver:direction(next.silverUsdPerOunce,previous.silverUsdPerOunce)==="flat"?oldTrend.silver:direction(next.silverUsdPerOunce,previous.silverUsdPerOunce)}));
   }
   previousQuote.current=next;
   setQuote(next);
+  setLastChecked(new Date().toISOString());
+  if(next.ok){try{localStorage.setItem("sgr-last-quote",JSON.stringify(next));}catch{}}
  },[]);
  useEffect(()=>{
   let active=true;
-  const load=async()=>{try{const response=await fetch("/api/prices",{cache:"no-store"});const data=await response.json();if(active)applyQuote(data)}catch{if(active)applyQuote({ok:false,error:"Unable to retrieve the market price."})}};
+  try{const saved=localStorage.getItem("sgr-last-quote");if(saved){const cached=JSON.parse(saved) as Quote;if(cached?.ok){previousQuote.current=cached;setQuote(cached);}}}catch{}
+  const load=async()=>{try{const response=await fetch(`/api/prices?refresh=${Date.now()}`,{cache:"no-store"});const data=await response.json();if(active)applyQuote(data)}catch{if(active){setLastChecked(new Date().toISOString());if(!previousQuote.current)setQuote({ok:false,error:"Unable to retrieve the market price."})}}};
   load();
-  const timer=setInterval(load,30000);
+  const timer=setInterval(load,15000);
   return()=>{active=false;clearInterval(timer)};
  },[applyQuote]);
  const unit=quote?.ok&&quote.pricePerGram24?quote.pricePerGram24*Number(karat)/24:0;
  const total=useMemo(()=>unit*(Number(weight)||0),[unit,weight]);
- const refreshPrices=async()=>{setRefreshing(true);try{const r=await fetch("/api/prices",{cache:"no-store"});applyQuote(await r.json())}catch{applyQuote({ok:false,error:"Unable to retrieve the market price."})}finally{setRefreshing(false)}};
- const updated=quote?.updatedAt?new Date(quote.updatedAt).toLocaleString("en-SA",{timeZone:"Asia/Riyadh"}):"Awaiting market feed";
+ const refreshPrices=async()=>{setRefreshing(true);try{const r=await fetch(`/api/prices?refresh=${Date.now()}`,{cache:"no-store"});applyQuote(await r.json())}catch{if(!previousQuote.current)setQuote({ok:false,error:"Unable to retrieve the market price."})}finally{setLastChecked(new Date().toISOString());setRefreshing(false)}};
+ const updated=lastChecked?new Date(lastChecked).toLocaleTimeString("en-SA",{timeZone:"Asia/Riyadh",hour:"2-digit",minute:"2-digit",second:"2-digit"}):"Checking market feed";
  return <main className="site-shell">
   <header className="site-header"><div className="container header-inner"><a className="wordmark" href="#">SAUDI<span>GOLD</span><i>RATE</i></a><nav className="main-nav"><a className="selected" href="#market">Market</a><a href="#calculator">Calculator</a><a href="#method">Our pricing</a><a href="#arabic">العربية</a></nav><a className="header-link" href="#calculator">Estimate your gold <b>↗</b></a></div></header>
-  <div className="ticker"><div className="container ticker-inner"><span className="ticker-label">SAUDI MARKET WATCH</span><span className="ticker-item"><span>GOLD / OZ</span><b className={`ticker-price ${trend.gold}`}>{trend.gold==="up"?"▲ ":trend.gold==="down"?"▼ ":""}{quote?.ok&&quote.goldUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(quote.goldUsdPerOunce)+" USD":"—"}</b></span><span className="ticker-divider">|</span><span className="ticker-item"><span>SILVER / OZ</span><b className={`ticker-price ${trend.silver}`}>{trend.silver==="up"?"▲ ":trend.silver==="down"?"▼ ":""}{quote?.ok&&quote.silverUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(quote.silverUsdPerOunce)+" USD":"—"}</b></span><span className="ticker-divider">|</span><span className="ticker-item"><span>USD / SAR</span><b className="ticker-price">3.7500</b></span><span className="ticker-updated">UPDATED {updated}</span></div></div>
+  <div className="ticker"><div className="container ticker-inner"><span className="ticker-item"><span>GOLD OUNCE</span><b className={`ticker-price ${trend.gold}`}>{trend.gold==="up"?"▲ ":trend.gold==="down"?"▼ ":""}{quote?.ok&&quote.goldUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(quote.goldUsdPerOunce):"—"} <small>USD</small></b></span><span className="ticker-item"><span>SILVER OUNCE</span><b className={`ticker-price ${trend.silver}`}>{trend.silver==="up"?"▲ ":trend.silver==="down"?"▼ ":""}{quote?.ok&&quote.silverUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(quote.silverUsdPerOunce):"—"} <small>USD</small></b></span><span className="ticker-divider">|</span><span className="ticker-item"><span>GOLD 24K</span><b className={`ticker-price ${trend.gold}`}>{quote?.ok?money(quote.pricePerGram24||0):"—"} <small>SAR</small></b></span><span className="ticker-item"><span>GOLD 21K</span><b className={`ticker-price ${trend.gold}`}>{quote?.ok?money((quote.pricePerGram24||0)*21/24):"—"} <small>SAR</small></b></span><span className="ticker-item"><span>GOLD 18K</span><b className={`ticker-price ${trend.gold}`}>{quote?.ok?money((quote.pricePerGram24||0)*18/24):"—"} <small>SAR</small></b></span><span className="ticker-updated"><i className="feed-dot"></i> {updated} KSA</span></div></div>
   <section className="market-hero" id="market"><div className="container">
    <div className="eyebrow"><span className="eyebrow-line"></span> THE SAUDI GOLD MARKET, EXPLAINED</div>
    <div className="hero-grid">
