@@ -63,3 +63,9 @@
 .saving-guide-note b{color:var(--gold)}
 @media(max-width:850px){.saving-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.saving-guide-grid{grid-template-columns:1fr}.saving-guide-section{padding:68px 0}}
+
+/* Live connection indicator: blink once per second */
+.feed-dot{background:#36b56b;box-shadow:0 0 7px rgba(54,181,107,.65);animation:connection-dot-blink 1s steps(2,start) infinite}
+@keyframes connection-dot-blink{50%{opacity:.18;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.feed-dot{animation:none;opacity:1}}
+.ticker-time-blink{animation:none!important;visibility:visible!important}
