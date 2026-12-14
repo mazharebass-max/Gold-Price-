@@ -19,6 +19,8 @@ function buildOption(budget:number,pricePerGram:number,denominations:number[]){
 export default function Home(){
  const [language,setLanguage]=useState<"en"|"ar">("en");
  const isArabic=language==="ar";
+ useEffect(()=>{const saved=localStorage.getItem("sgr-language");if(saved==="ar"||saved==="en")setLanguage(saved)},[]);
+ useEffect(()=>{localStorage.setItem("sgr-language",language)},[language]);
  const tr=(english:string,arabic:string)=>isArabic?arabic:english;
  const [quote,setQuote]=useState<Quote|null>(null);
  const [budget,setBudget]=useState("1500");
