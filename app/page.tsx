@@ -1,22 +1,40 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Quote = { ok:boolean; pricePerGram24?:number; goldUsdPerOunce?:number; silverUsdPerOunce?:number|null; silverSarPerOunce?:number|null; silverSarPerGram999?:number|null; updatedAt?:string; source?:string; error?:string };
 const karats=[24,22,21,18,14];
+type Trend = "up" | "down" | "flat";
 const money=(n:number)=>new Intl.NumberFormat("en-SA",{style:"currency",currency:"SAR",maximumFractionDigits:2}).format(n);
 export default function Home(){
  const [quote,setQuote]=useState<Quote|null>(null);
  const [weight,setWeight]=useState("10");
  const [karat,setKarat]=useState("21");
  const [refreshing,setRefreshing]=useState(false);
- useEffect(()=>{let active=true;fetch("/api/prices",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(active)setQuote(d)}).catch(()=>{if(active)setQuote({ok:false,error:"Unable to retrieve the market price."})});return()=>{active=false}},[]);
+ const previousQuote=useRef<Quote|null>(null);
+ const [trend,setTrend]=useState<{gold:Trend;silver:Trend}>({gold:"flat",silver:"flat"});
+ const applyQuote=useCallback((next:Quote)=>{
+  const previous=previousQuote.current;
+  if(previous?.ok && next.ok){
+   const direction=(current?:number,old?:number):Trend=>current===undefined||old===undefined?"flat":current>old?"up":current<old?"down":"flat";
+   setTrend({gold:direction(next.goldUsdPerOunce,previous.goldUsdPerOunce),silver:direction(next.silverUsdPerOunce,previous.silverUsdPerOunce)});
+  }
+  previousQuote.current=next;
+  setQuote(next);
+ },[]);
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{try{const response=await fetch("/api/prices",{cache:"no-store"});const data=await response.json();if(active)applyQuote(data)}catch{if(active)applyQuote({ok:false,error:"Unable to retrieve the market price."})}};
+  load();
+  const timer=setInterval(load,30000);
+  return()=>{active=false;clearInterval(timer)};
+ },[applyQuote]);
  const unit=quote?.ok&&quote.pricePerGram24?quote.pricePerGram24*Number(karat)/24:0;
  const total=useMemo(()=>unit*(Number(weight)||0),[unit,weight]);
- const refreshPrices=async()=>{setRefreshing(true);try{const r=await fetch("/api/prices",{cache:"no-store"});setQuote(await r.json())}catch{setQuote({ok:false,error:"Unable to retrieve the market price."})}finally{setRefreshing(false)}};
+ const refreshPrices=async()=>{setRefreshing(true);try{const r=await fetch("/api/prices",{cache:"no-store"});applyQuote(await r.json())}catch{applyQuote({ok:false,error:"Unable to retrieve the market price."})}finally{setRefreshing(false)}};
  const updated=quote?.updatedAt?new Date(quote.updatedAt).toLocaleString("en-SA",{timeZone:"Asia/Riyadh"}):"Awaiting market feed";
  return <main className="site-shell">
   <header className="site-header"><div className="container header-inner"><a className="wordmark" href="#">SAUDI<span>GOLD</span><i>RATE</i></a><nav className="main-nav"><a className="selected" href="#market">Market</a><a href="#calculator">Calculator</a><a href="#method">Our pricing</a><a href="#arabic">العربية</a></nav><a className="header-link" href="#calculator">Estimate your gold <b>↗</b></a></div></header>
-  <div className="ticker"><div className="container ticker-inner"><span className="ticker-label">SAUDI MARKET WATCH</span><span>GOLD / OZ</span><b>{quote?.ok&&quote.goldUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(quote.goldUsdPerOunce)+" USD":"—"}</b><span className="ticker-divider">|</span><span>SILVER / OZ</span><b>{quote?.ok&&quote.silverUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(quote.silverUsdPerOunce)+" USD":"—"}</b><span className="ticker-divider">|</span><span>USD / SAR</span><b>3.7500</b><span className="ticker-updated">UPDATED {updated}</span></div></div>
+  <div className="ticker"><div className="container ticker-inner"><span className="ticker-label">SAUDI MARKET WATCH</span><span className="ticker-item"><span>GOLD / OZ</span><b className={`ticker-price ${trend.gold}`}>{trend.gold==="up"?"▲ ":trend.gold==="down"?"▼ ":""}{quote?.ok&&quote.goldUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(quote.goldUsdPerOunce)+" USD":"—"}</b></span><span className="ticker-divider">|</span><span className="ticker-item"><span>SILVER / OZ</span><b className={`ticker-price ${trend.silver}`}>{trend.silver==="up"?"▲ ":trend.silver==="down"?"▼ ":""}{quote?.ok&&quote.silverUsdPerOunce?new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(quote.silverUsdPerOunce)+" USD":"—"}</b></span><span className="ticker-divider">|</span><span className="ticker-item"><span>USD / SAR</span><b className="ticker-price">3.7500</b></span><span className="ticker-updated">UPDATED {updated}</span></div></div>
   <section className="market-hero" id="market"><div className="container">
    <div className="eyebrow"><span className="eyebrow-line"></span> THE SAUDI GOLD MARKET, EXPLAINED</div>
    <div className="hero-grid">
