@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: saudi-gold-rate
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/prices
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: GOLDAPI_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: saudi-gold-rate-db
+          property: connectionString
+
+databases:
+  - name: saudi-gold-rate-db
+    databaseName: saudi_gold_rate
+    user: saudi_gold_rate
+    plan: free
+    region: frankfurt
