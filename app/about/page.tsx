@@ -11,7 +11,7 @@ export default function AboutPage() {
     <main className="site-shell" dir={isArabic?"rtl":"ltr"} lang={language}>
       <header className="site-header">
         <div className="container header-inner">
-          <a className="wordmark" href="/">SAUDI<span>GOLD</span><i>RATE</i></a>
+          <a className="brand-name" href="/">GOLD</a>
           <nav className="main-nav" aria-label={tr("Main navigation","التنقل الرئيسي")}>
             <a href="/">{tr("Market","السوق")}</a>
             <a href="/#calculator">{tr("Calculator","الحاسبة")}</a>
@@ -86,9 +86,9 @@ export default function AboutPage() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <a className="wordmark" href="/">SAUDI<span>GOLD</span><i>RATE</i></a>
+          <a className="brand-name" href="/">GOLD</a>
           <a href="/about">About us</a>
-          <span>© {new Date().getFullYear()} Saudi Gold Rate</span>
+          <span>© {new Date().getFullYear()} GOLD</span>
           <span>{tr("Market information only · Not financial advice","معلومات السوق فقط · ليست نصيحة مالية")}</span>
         </div>
       </footer>
