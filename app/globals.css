@@ -239,3 +239,59 @@ input, select, button {
 [dir="rtl"] .market-livebar-inner{direction:rtl}
 @media(max-width:900px){.market-livebar-inner{grid-template-columns:repeat(3,minmax(0,1fr))}.livebar-brand,.livebar-time{min-height:48px}.livebar-item{min-height:68px}.livebar-item:nth-of-type(4){border-inline-end:0}}
 @media(max-width:560px){.market-livebar-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.livebar-brand{grid-column:1/-1;min-height:38px;justify-content:center;border-inline-end:0;border-bottom:1px solid #ffffff38}.livebar-item{padding:9px 10px;min-height:65px}.livebar-item:nth-of-type(odd){border-inline-end:0}.livebar-time{grid-column:1/-1;min-height:38px;flex-direction:row;justify-content:center;border-top:1px solid #ffffff38}.livebar-item>b{font-size:15px}}
+
+
+/* GOLD light-blue, white and gold brand palette */
+:root{--gold:#b58a24;--gold-light:#d7b75e;--black:#ffffff;--navy:#eaf4fa;--paper:#f5f9fc}
+html,body{background:#fff!important;color:#17324d!important}
+body{font-family:Arial,Helvetica,sans-serif}
+.site-header{background:#fff!important;border-bottom:1px solid #dce8f1!important}
+.main-nav{color:#47647c!important}
+.main-nav a:hover,.main-nav .selected{color:#9c7418!important;box-shadow:inset 0 -2px #c7a64c!important}
+.wordmark,.brand-name{color:#173b5e!important}
+.wordmark span,.brand-name span{color:#b58a24!important}
+.header-link{color:#9c7418!important;border-color:#d7bd79!important}
+.market-hero{background:linear-gradient(135deg,#f7fbfe 0%,#eaf5fb 58%,#fff 100%)!important}
+.hero-copy h1,.rates-intro h2,.method-inner h2{color:#173b5e!important}
+.hero-copy .overline,.hero-description,.feed-note{color:#536b80!important}
+.featured-quote{background:linear-gradient(145deg,#fff,#edf6fb)!important;border:1px solid #d6e6f0!important;box-shadow:12px 12px 0 #e8f1f6!important}
+.featured-top,.featured-foot,.featured-label span{color:#607a91!important}
+.featured-price{color:#173b5e!important}
+.featured-label,.featured-unit{color:#a77d16!important}
+.featured-rule{background:#d7e5ef!important}
+.rates-section,.faq-section{background:#f5f9fc!important;color:#17324d!important}
+.rates-intro h2,.faq-heading h2{color:#173b5e!important}
+.rates-intro>p:not(.overline),.faq-heading>p:last-child{color:#536b80!important}
+.rates-table{background:#fff!important;border-color:#d7e5ef!important}
+.rates-head{background:#dceef8!important;color:#244c6c!important}
+.rate-row{border-color:#e5eef4!important}
+.karat-name b,.rate-value{color:#173b5e!important}
+.calculator-section{background:#eaf4fa!important}
+.calculator-layout h2{color:#173b5e!important}
+.calculator-copy,.calculator-disclaimer{color:#536b80!important}
+.calculator-panel{background:#fff!important;border:1px solid #d7e5ef!important;box-shadow:10px 10px 0 #dcecf5!important}
+.calculator-panel label{color:#536b80!important}
+.calculator-panel select,.input-wrap{background:#fff!important;border-color:#cbdde9!important;color:#17324d!important}
+.input-wrap input{color:#17324d!important}
+.estimate-result{background:#eaf4fa!important;border:1px solid #d7e5ef!important}
+.estimate-result span,.estimate-result small{color:#536b80!important}
+.estimate-result strong{color:#a77d16!important}
+.method-section{background:#fff!important}
+.method-copy p,.method-copy .method-small{color:#536b80!important}
+.formula{background:#f0f7fb!important;border-color:#d5e5ef!important;color:#9c7418!important}
+.arabic-section{background:#eaf4fa!important}
+.arabic-section h2{color:#173b5e!important}
+.arabic-section p:last-child{color:#536b80!important}
+.site-footer{background:#f7fbfd!important;border-color:#dce8f1!important}
+.footer-inner{color:#607a91!important}
+.reference-tools{background:#f5f9fc!important;color:#17324d!important}
+.reference-panel,.reference-side{background:#fff!important;border-color:#d7e5ef!important}
+.reference-panel-heading h2,.calculator-tool h2,.reference-side h3{color:#173b5e!important}
+.reference-table th{background:#dceef8!important;color:#244c6c!important}
+.reference-table tbody tr:nth-child(even){background:#f5f9fc!important}
+.reference-result,.tool-result{background:#edf6fb!important;border-color:#d7e5ef!important}
+.market-livebar{background:linear-gradient(105deg,#dceef8 0%,#b9deef 52%,#eaf5fb 100%)!important;color:#173b5e!important;border-bottom:3px solid #c6a34b!important}
+.livebar-item>span,.livebar-item em,.livebar-time small{color:#47647c!important}
+.livebar-item>b,.livebar-time b{color:#173b5e!important}
+.livebar-brand{color:#173b5e!important}
+@media(prefers-reduced-motion:reduce){.livebar-pulse,.feed-dot{animation:none!important}}
