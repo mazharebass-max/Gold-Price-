@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import MarketTool from "../components/MarketTool";
 
 type Lang = "en" | "ar";
 const copy = {
