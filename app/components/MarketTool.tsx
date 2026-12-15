@@ -1,5 +1,6 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
+import {useEffect,useState} from "react";
+import type { CSSProperties } from "react";
 type Quote={ok:boolean;goldOk?:boolean;silverOk?:boolean;pricePerGram24?:number;goldUsdPerOunce?:number;silverSarPerGram999?:number|null;goldStale?:boolean;silverStale?:boolean;source?:string;checkedAt?:string;error?:string};
 const SAR=(v:number)=>new Intl.NumberFormat("en-SA",{style:"currency",currency:"SAR",maximumFractionDigits:2}).format(v);
 const GRAMS_PER_OUNCE=31.1034768, GRAMS_PER_TOLA=11.6638;
@@ -24,4 +25,4 @@ export default function MarketTool({slug,lang}:{slug:string;lang:"en"|"ar"}){
  <p style={{marginTop:20,paddingTop:14,borderTop:"1px solid #343b47",fontSize:12,color:stale?"#e4bb68":"#8ebc9a"}}>{stale?t("Warning: quote may be delayed or cached.","تنبيه: قد يكون السعر متأخراً أو مخزناً مؤقتاً."):t("Indicative spot reference · not a dealer quote","سعر مرجعي استرشادي · ليس عرض سعر من تاجر")} · {q?.source||"Gold-API.com"}</p>
  </section>;
 }
-const field:React.CSSProperties={display:"block",width:"100%",marginTop:8,padding:12,borderRadius:8,border:"1px solid #515969",background:"#080b10",color:"#fff"};
+const field:CSSProperties={display:"block",width:"100%",marginTop:8,padding:12,borderRadius:8,border:"1px solid #515969",background:"#080b10",color:"#fff"};
